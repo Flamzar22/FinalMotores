@@ -59,6 +59,16 @@ namespace StarterAssets
         [Tooltip("What layers the character uses as ground")]
         public LayerMask GroundLayers;
 
+        [Header("Dash Settings")]
+        public float dashSpeed = 15f;
+        public float dashDuration = 0.2f;
+        public float dashCooldown = 0.8f;
+
+        private bool isDashing;
+        private float dashTimer;
+        private float dashCooldownTimer;
+        private Vector3 dashDirection;
+
         // player
         private float _speed;
         private float _animationBlend;
@@ -216,9 +226,42 @@ namespace StarterAssets
 
             targetDirection = Vector3.ClampMagnitude(targetDirection, 1f);
 
-            _controller.Move(targetDirection * (_speed * Time.deltaTime) + new Vector3(0f, _verticalVelocity, 0f) * Time.deltaTime);
+            if (dashCooldownTimer > 0f)
+            {
+                dashCooldownTimer -= Time.deltaTime;
+            }
 
-            // update animator if using character
+            if (_input.dash)
+            {
+                _input.dash = false;
+
+                if (!isDashing && dashCooldownTimer <= 0f && targetDirection.sqrMagnitude > 0.01f)
+                {
+                    isDashing = true;
+
+                    dashTimer = dashDuration;
+                    dashCooldownTimer = dashCooldown;
+
+                    dashDirection = targetDirection.normalized;
+                }
+            }
+
+            if (isDashing)
+            {
+                _controller.Move(dashDirection * dashSpeed * Time.deltaTime + new Vector3(0f, _verticalVelocity, 0f) * Time.deltaTime);
+
+                dashTimer -= Time.deltaTime;
+
+                if (dashTimer <= 0f)
+                {
+                    isDashing = false;
+                }
+            }
+            else
+            {
+                _controller.Move(targetDirection * (_speed * Time.deltaTime) + new Vector3(0f, _verticalVelocity, 0f) * Time.deltaTime);
+            }
+
             if (_hasAnimator)
             {
                 _animator.SetFloat(_animIDSpeed, _animationBlend);
