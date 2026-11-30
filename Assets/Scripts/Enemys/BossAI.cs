@@ -13,6 +13,7 @@ public class BossAI : MonoBehaviour
     [Header("References")]
     private Transform player;
     private Enemy enemy;
+    [SerializeField] private Animator animator;
     [SerializeField] private GameObject explosionParticle;
     [SerializeField] private GameObject EarthParticle;
     [SerializeField] private GameObject attackIndicator1;
@@ -88,6 +89,7 @@ public class BossAI : MonoBehaviour
     {
         yield return new WaitForSeconds(startFightTimer);
         stateTimer = 0f;
+        animator.SetBool("BattleStarted", true);
         BattleStarted = true;
         ChangeState(EnemyState.PreparingAttack);
     }
@@ -103,6 +105,7 @@ public class BossAI : MonoBehaviour
 
             if(randomNum == 1)
             {
+                animator.SetTrigger("Attack1");
                 Vector3 direction = player.position - transform.position;
                 direction.y = 0f;
 
@@ -113,6 +116,7 @@ public class BossAI : MonoBehaviour
             }
             else if(randomNum == 2)
             {
+                animator.SetTrigger("Attack2");
                 attack2Center = new Vector3(player.gameObject.transform.position.x, 0.01f, player.gameObject.transform.position.z);               
             }
             
