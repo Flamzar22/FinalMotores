@@ -13,6 +13,8 @@ public class BossAI : MonoBehaviour
     [Header("References")]
     private Transform player;
     private Enemy enemy;
+    [SerializeField] private GameObject explosionParticle;
+    [SerializeField] private GameObject EarthParticle;
     [SerializeField] private GameObject attackIndicator1;
     [SerializeField] private GameObject attackIndicator2;
 
@@ -200,6 +202,10 @@ public class BossAI : MonoBehaviour
 
             Collider[] hits = Physics.OverlapBox(attackCenter, halfExtents, Quaternion.LookRotation(attackDirection), playerLayer);
 
+            Vector3 attackStart = transform.position + attackDirection;
+            GameObject newParticle = Instantiate(EarthParticle, new Vector3(attackStart.x, 0.7f, attackStart.z), Quaternion.LookRotation(attackDirection));
+            Destroy(newParticle, 1f);
+
             foreach (Collider hit in hits)
             {
                 if (hit.CompareTag("Player"))
@@ -213,6 +219,9 @@ public class BossAI : MonoBehaviour
         else if (randomNum == 2)
         {
             Collider[] hits = Physics.OverlapSphere(attack2Center, attackRadius, playerLayer);
+
+            GameObject newParticle = Instantiate(explosionParticle, new Vector3(attack2Center.x, 0.7f, attack2Center.z), Quaternion.identity);
+            Destroy(newParticle, 2f);
 
             foreach (Collider hit in hits)
             {
