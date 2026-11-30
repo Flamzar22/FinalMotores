@@ -3,8 +3,8 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [Header("Stats")]
-    public float Health;
-    public float Damage;
+    public float health;
+    public float damage;
 
     [Header("References")]
     private GameObject player;
@@ -23,7 +23,7 @@ public class Enemy : MonoBehaviour
         {
             Destroy(collision.gameObject);
             TakeDamage();
-            if(Health <= 0)
+            if(health <= 0)
             {
                 Destroy(gameObject);
             }
@@ -31,6 +31,6 @@ public class Enemy : MonoBehaviour
     }
     private void TakeDamage()
     {
-        Health -= player.GetComponent<Shooting>().bulletDamage;
+        health -= player.GetComponent<Shooting>().bulletDamage;
     }
 }
