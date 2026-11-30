@@ -112,7 +112,7 @@ public class EnemyAI : MonoBehaviour
 
     private void PreparingAttack()
     {
-        AttackIndicatorOnlyTransparency();
+        AttackIndicator();
 
         stateTimer += Time.deltaTime;
 
@@ -122,7 +122,7 @@ public class EnemyAI : MonoBehaviour
             ChangeState(EnemyState.Attacking);
         }
     }
-    private void AttackIndicatorOnlyTransparency()
+    private void AttackIndicator()
     {
         attackIndicator.SetActive(true);
 

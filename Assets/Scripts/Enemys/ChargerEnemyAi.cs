@@ -159,7 +159,7 @@ public class ChargerEnemyAi : MonoBehaviour
 
     private void PreparingAttack()
     {
-        AttackIndicatorOnlyTransparency();
+        AttackIndicator();
 
         stateTimer += Time.deltaTime;
 
@@ -169,7 +169,7 @@ public class ChargerEnemyAi : MonoBehaviour
             ChangeState(EnemyState.Attacking);
         }
     }
-    private void AttackIndicatorOnlyTransparency()
+    private void AttackIndicator()
     {
         float progress = Mathf.Clamp01(stateTimer / preparationTime);
 
