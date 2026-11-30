@@ -1691,6 +1691,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 3388784453954228993, guid: e0b5ef121686a66408ac7a07f15ddb3f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4294942700734290172, guid: e0b5ef121686a66408ac7a07f15ddb3f, type: 3}
       propertyPath: m_Mesh
       value: 

@@ -1,6 +1,5 @@
 using StarterAssets;
 using UnityEngine;
-using UnityEngine.Windows;
 
 public class Shooting : MonoBehaviour
 {
@@ -14,6 +13,7 @@ public class Shooting : MonoBehaviour
     public GameObject bulletPrefab;
     public Transform bulletSpawnpoint;
     private StarterAssetsInputs inputs;
+    [SerializeField] private GameObject shootParticle;
     void Start()
     {
         inputs = GetComponent<StarterAssetsInputs>();
@@ -28,8 +28,12 @@ public class Shooting : MonoBehaviour
             if(shootSpeedTimer <= 0f)
             {
                 shootSpeedTimer = shootSpeed;
+                
+                GameObject newParticle = Instantiate(shootParticle, bulletSpawnpoint.position, Quaternion.identity, bulletSpawnpoint);
+                Destroy(newParticle, 0.2f);
+
                 GameObject newBullet = Instantiate(bulletPrefab, bulletSpawnpoint.position, Quaternion.identity);
-                newBullet.GetComponent<Rigidbody>().AddForce(bulletSpawnpoint.up * shootForce, ForceMode.Impulse);
+                newBullet.GetComponent<Rigidbody>().AddForce(bulletSpawnpoint.forward * shootForce, ForceMode.Impulse);
                 newBullet.GetComponent<Bullet>().damage = bulletDamage;
                 Destroy(newBullet, 3f);
             }           
