@@ -30,6 +30,7 @@ public class Shooting : MonoBehaviour
                 shootSpeedTimer = shootSpeed;
                 GameObject newBullet = Instantiate(bulletPrefab, bulletSpawnpoint.position, Quaternion.identity);
                 newBullet.GetComponent<Rigidbody>().AddForce(bulletSpawnpoint.up * shootForce, ForceMode.Impulse);
+                newBullet.GetComponent<Bullet>().damage = bulletDamage;
                 Destroy(newBullet, 3f);
             }           
         }

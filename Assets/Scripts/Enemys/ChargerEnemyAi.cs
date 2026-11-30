@@ -17,6 +17,8 @@ public class ChargerEnemyAi : MonoBehaviour
     private Enemy enemy;
     [SerializeField] private GameObject attackIndicator;
     [SerializeField] private BoxCollider chargeHitbox;
+    [SerializeField] private Animator animator;
+    [SerializeField] private CapsuleCollider capsuleCollider;
 
     [Header("Attack Settings")]
     public float attackRange = 2f;
@@ -83,6 +85,15 @@ public class ChargerEnemyAi : MonoBehaviour
                 Cooldown();
                 break;
         }
+
+        if(agent.isStopped == true)
+        {
+            animator.SetBool("Idle", true);
+        }
+        else if(agent.isStopped == false)
+        {
+            animator.SetBool("Idle", false);
+        }
     }
 
     private void ChangeState(EnemyState newState)
@@ -113,10 +124,12 @@ public class ChargerEnemyAi : MonoBehaviour
         {
             hasHitPlayer = false;
             agent.ResetPath();
+            animator.SetBool("Attacking", true);
             agent.isStopped = false;
             agent.updateRotation = false;
 
             chargeHitbox.enabled = true;
+            capsuleCollider.enabled = false;
         }
         else if (newState == EnemyState.Cooldown)
         {
@@ -124,6 +137,8 @@ public class ChargerEnemyAi : MonoBehaviour
             agent.updateRotation = true;
 
             chargeHitbox.enabled = false;
+            capsuleCollider.enabled = true;
+            animator.SetBool("Attacking", false);
         }
     }
 
@@ -185,10 +200,12 @@ public class ChargerEnemyAi : MonoBehaviour
         if (currentState != EnemyState.Attacking) { return; }
         if (hasHitPlayer) { return; }
 
-        Player playerStats = other.GetComponentInParent<Player>();
-        playerStats.TakeDamage(enemy.damage);
-        hasHitPlayer = true;
-
+        if (other.gameObject.CompareTag("Player"))
+        {
+            Player playerStats = other.GetComponentInParent<Player>();
+            playerStats.TakeDamage(enemy.damage);
+            hasHitPlayer = true;
+        }
     }
     private void Cooldown()
     {
