@@ -34087,11 +34087,11 @@ GameObject:
   - component: {fileID: 8439082324171947023}
   m_Layer: 0
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8439082324171947023
 Transform:
   m_ObjectHideFlags: 0
@@ -34176,7 +34176,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_TargetDisplay: 0
 --- !u!114 &8957086200228152315
 MonoBehaviour:
@@ -34894,7 +34894,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc38bf7aaf4878a458fdae87d4424ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 1000
+  health: 100
   damage: 10
   animator: {fileID: 6481327368019875297}
   healthBar: {fileID: 5690290226929496405}
@@ -34920,6 +34920,7 @@ MonoBehaviour:
   EarthParticle: {fileID: 8733537725785060609, guid: c5a66c9b845ea914792b05c9efa478ab, type: 3}
   attackIndicator1: {fileID: 6497346015280136071}
   attackIndicator2: {fileID: 991887386675663206}
+  winCondition: {fileID: 0}
   startFightTimer: 3
   preparationTime: 0.6
   attackCooldown: 1.2

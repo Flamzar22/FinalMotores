@@ -18,6 +18,7 @@ public class BossAI : MonoBehaviour
     [SerializeField] private GameObject EarthParticle;
     [SerializeField] private GameObject attackIndicator1;
     [SerializeField] private GameObject attackIndicator2;
+    [SerializeField] private WinCondition winCondition;
 
     [Header("Attack Settings")]
     public float startFightTimer;
@@ -71,6 +72,7 @@ public class BossAI : MonoBehaviour
         if (!BattleStarted) { return; }
         if (!enemy.isActiveAndEnabled)
         {
+            winCondition.StartCoroutine(winCondition.Win());
             attackIndicator1.gameObject.SetActive(false);
             attackIndicator2.gameObject.SetActive(false);
             return; 

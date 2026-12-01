@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject bar;
     void Start()
     {
+        Time.timeScale = 1.0f;
         maxHealth = health;
         UpdateHealthBar();
     }
