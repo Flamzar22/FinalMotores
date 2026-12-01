@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
     public float health;
     private float maxHealth;
     [SerializeField]private Image healthBar;
+    [SerializeField] private GameObject bar;
     void Start()
     {
         maxHealth = health;
@@ -29,11 +30,11 @@ public class Player : MonoBehaviour
 
         if(health == maxHealth)
         {
-            healthBar.gameObject.SetActive(false);
+            bar.SetActive(false);
         }
         else
         {
-            healthBar.gameObject.SetActive(true);
+            bar.SetActive(true);
         }
     }
 }

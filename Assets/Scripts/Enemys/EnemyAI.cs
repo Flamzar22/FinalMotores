@@ -15,6 +15,7 @@ public class EnemyAI : MonoBehaviour
     private NavMeshAgent agent;
     private Transform player;
     private Enemy enemy;
+    [SerializeField] private Animator animator;
     [SerializeField]private GameObject attackIndicator;
 
     [Header("Attack Settings")]
@@ -54,11 +55,17 @@ public class EnemyAI : MonoBehaviour
         ChangeState(EnemyState.Chasing);
     }
     private void Update()
-    {
+    {     
+        if (!enemy.isActiveAndEnabled) 
+        { 
+            agent.enabled = false;
+            attackIndicator.gameObject.SetActive(false);
+            return; 
+        }
         if (player == null) return;
 
         switch (currentState)
-        {
+        {         
             case EnemyState.Chasing:
                 Chasing();
                 break;
@@ -84,6 +91,7 @@ public class EnemyAI : MonoBehaviour
 
         if (newState == EnemyState.PreparingAttack)
         {
+            animator.SetTrigger("Attack");
             Vector3 direction = player.position - transform.position;
             direction.y = 0f;
 
@@ -93,10 +101,18 @@ public class EnemyAI : MonoBehaviour
                 transform.rotation = Quaternion.LookRotation(attackDirection);
             }
         }
+        else if (newState == EnemyState.Cooldown)
+        {
+            animator.SetBool("Cooldown", true);
+        }
+        else if (newState == EnemyState.Chasing)
+        {
+            animator.SetBool("Cooldown", false);
+        }
     }
 
     private void Chasing()
-    {
+    {       
         float distance = Vector3.Distance(transform.position, player.position);
 
         if (distance <= attackRange)

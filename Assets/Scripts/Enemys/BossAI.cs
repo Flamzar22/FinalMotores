@@ -69,6 +69,12 @@ public class BossAI : MonoBehaviour
     void Update()
     {
         if (!BattleStarted) { return; }
+        if (!enemy.isActiveAndEnabled)
+        {
+            attackIndicator1.gameObject.SetActive(false);
+            attackIndicator2.gameObject.SetActive(false);
+            return; 
+        }
         switch (currentState)
         {
             case EnemyState.PreparingAttack:
@@ -117,7 +123,7 @@ public class BossAI : MonoBehaviour
             else if(randomNum == 2)
             {
                 animator.SetTrigger("Attack2");
-                attack2Center = new Vector3(player.gameObject.transform.position.x, 0.01f, player.gameObject.transform.position.z);               
+                attack2Center = new Vector3(player.gameObject.transform.position.x, 0.02f, player.gameObject.transform.position.z);               
             }
             
         }
@@ -186,7 +192,8 @@ public class BossAI : MonoBehaviour
         }
         else if(randomNum == 2)
         {
-            attackIndicator2.transform.position = attack2Center;
+            //attackIndicator2.transform.position = attack2Center;
+            attackIndicator2.transform.position = new Vector3(attack2Center.x, 0.02f, attack2Center.z);
         }
     }
 

@@ -65,6 +65,13 @@ public class ChargerEnemyAi : MonoBehaviour
     }
     private void Update()
     {
+        if (!enemy.isActiveAndEnabled)
+        {
+            agent.enabled = false;
+            chargeHitbox.enabled = false;
+            attackIndicator.gameObject.SetActive(false);
+            return;
+        }
         if (player == null) return;
 
         switch (currentState)
