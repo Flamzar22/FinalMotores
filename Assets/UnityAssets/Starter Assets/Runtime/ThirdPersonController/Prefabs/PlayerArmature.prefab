@@ -387,7 +387,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e938c12c53b1e540b82e13232346c89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  health: 100
+  health: 20
   healthBar: {fileID: 9070795850267244347}
   bar: {fileID: 5604471122738121834}
 --- !u!114 &5885216827943657505
@@ -425,6 +425,7 @@ MonoBehaviour:
   sprint: 0
   shoot: 0
   dash: 0
+  pause: 0
   analogMovement: 0
   lookFromTouch: 0
   cursorLocked: 0

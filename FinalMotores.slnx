@@ -1,8 +1,8 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="UnityTechnologies.ParticlePack.csproj" />
   <Project Path="Unity.StarterAssets.csproj" />
   <Project Path="Unity.StarterAssets.Editor.csproj" />
   <Project Path="URPWizard.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
+  <Project Path="UnityTechnologies.ParticlePack.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
 </Solution>
