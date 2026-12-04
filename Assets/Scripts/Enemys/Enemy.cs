@@ -16,8 +16,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject bar;
     [SerializeField] private GameObject coinPrefab;
     [SerializeField] private GameObject hearthPrefab;
+    [SerializeField]private RoomManager roomManager;
 
-    [Header("Take Damage")]
+    [Header("Flash Settings")]
     [SerializeField] private Renderer[] enemyRenderers;
     [SerializeField] private float flashDuration = 0.08f;
     [SerializeField] private int flashCount = 3;
@@ -26,6 +27,21 @@ public class Enemy : MonoBehaviour
     private Color[][] originalColors;
     private Coroutine flashCoroutine;
 
+    private void Awake()
+    {
+        roomManager = GetComponentInParent<RoomManager>();
+    }
+    private void OnEnable()
+    {
+        roomManager.enemysLeft++;
+        roomManager.UpdateObjective($"Enemys left: {roomManager.enemysLeft}");
+        roomManager.roomStarted = true;
+    }
+    private void OnDisable()
+    {
+        roomManager.enemysLeft--;
+        roomManager.UpdateObjective($"Enemys left: {roomManager.enemysLeft}");
+    }
     private void Start()
     {
         maxHealth = health;
