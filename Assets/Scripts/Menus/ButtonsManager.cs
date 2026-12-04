@@ -36,7 +36,7 @@ public class ButtonsManager : MonoBehaviour
 
     public void StartButton()
     {
-        SceneManager.LoadScene("Level1");
+        SceneManager.LoadScene("SampleScene");
     }
     public void ExitButton()
     {

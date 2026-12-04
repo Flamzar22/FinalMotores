@@ -10,6 +10,7 @@ public class EnemyAI : MonoBehaviour
         Attacking,
         Cooldown
     }
+    private EnemyState currentState;
 
     [Header("References")]
     private NavMeshAgent agent;
@@ -37,8 +38,6 @@ public class EnemyAI : MonoBehaviour
     public float maxAlpha = 0.8f;
 
     private Material indicatorMaterial;
-
-    private EnemyState currentState;
 
     private float stateTimer;
     private Vector3 attackDirection;
@@ -97,8 +96,8 @@ public class EnemyAI : MonoBehaviour
 
             if (direction.sqrMagnitude > 0.001f)
             {
-                attackDirection = direction.normalized;
-                transform.rotation = Quaternion.LookRotation(attackDirection);
+            attackDirection = direction.normalized;
+            transform.rotation = Quaternion.LookRotation(attackDirection);
             }
         }
         else if (newState == EnemyState.Cooldown)

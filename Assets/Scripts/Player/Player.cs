@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
     public float health;
+    public float earnedCoins;
     private float maxHealth;
     [SerializeField]private Image healthBar;
     [SerializeField] private GameObject bar;
@@ -13,9 +14,6 @@ public class Player : MonoBehaviour
         maxHealth = health;
         UpdateHealthBar();
     }
-    void Update()
-    {
-    }
     public void TakeDamage(float damage)
     {
         health -= damage;
@@ -24,6 +22,18 @@ public class Player : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+    public void Heal(float healAmount)
+    {  
+        if(health + healAmount > maxHealth)
+        {
+            health = maxHealth;
+        }
+        else
+        {
+            health += healAmount;
+        }
+        UpdateHealthBar();
     }
     private void UpdateHealthBar()
     {

@@ -8,11 +8,14 @@ public class Enemy : MonoBehaviour
     public float health;
     private float maxHealth;
     public float damage;
+    [SerializeField]private float hearthDropProbability;
 
     [Header("References")]
     public Animator animator;
     [SerializeField]private Image healthBar;
     [SerializeField] private GameObject bar;
+    [SerializeField] private GameObject coinPrefab;
+    [SerializeField] private GameObject hearthPrefab;
 
     [Header("Take Damage")]
     [SerializeField] private Renderer[] enemyRenderers;
@@ -56,6 +59,13 @@ public class Enemy : MonoBehaviour
             if (flashCoroutine != null) { StopCoroutine(flashCoroutine); }
             RestoreOriginalColors();
 
+            Instantiate(coinPrefab, transform.position, Quaternion.identity);
+            float randomNum = Random.Range(0f, 100f);
+            if(randomNum < hearthDropProbability)
+            {
+                Instantiate(hearthPrefab, transform.position + new Vector3(0, 0, 1f), Quaternion.identity);
+            }
+            
             animator.SetTrigger("Die");
             GetComponent<Enemy>().enabled = false;
             GetComponent<CapsuleCollider>().enabled = false;
