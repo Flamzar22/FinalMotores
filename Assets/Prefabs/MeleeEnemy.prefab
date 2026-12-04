@@ -132,10 +132,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 100
-  damage: 10
+  damage: 30
+  hearthDropProbability: 30
   animator: {fileID: 8053907362466417190}
   healthBar: {fileID: 0}
   bar: {fileID: 0}
+  coinPrefab: {fileID: 5349824357442016036, guid: 5d4504aed686fe14182e4f508e8c2031, type: 3}
+  hearthPrefab: {fileID: 1025817303938188673, guid: bd64499e8ff172c4ea1c00799bf09856, type: 3}
+  roomManager: {fileID: 0}
   enemyRenderers:
   - {fileID: 8465792315592645084}
   - {fileID: 2129768854980173866}
@@ -180,7 +184,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 4.5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -220,8 +224,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8386269175768032772}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.0346, y: -0.85, z: 1.0786}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.034600258, y: -0.8499999, z: 1.0785999}
   m_LocalScale: {x: 2.2783194, y: 2.0151916, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -577,7 +581,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 88
+  m_VersionIndex: 105
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -597,7 +601,7 @@ MonoBehaviour:
   m_Shape:
     rid: 4377445639603355924
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 88
+  m_UnmodifiedMeshVersion: 102
   m_Size: {x: 1, y: 1, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   m_PivotRatio: {x: 0, y: 0, z: 0}

@@ -74,14 +74,7 @@ public class Enemy : MonoBehaviour
         {
             if (flashCoroutine != null) { StopCoroutine(flashCoroutine); }
             RestoreOriginalColors();
-
-            Instantiate(coinPrefab, transform.position, Quaternion.identity);
-            float randomNum = Random.Range(0f, 100f);
-            if(randomNum < hearthDropProbability)
-            {
-                Instantiate(hearthPrefab, transform.position + new Vector3(0, 0, 1f), Quaternion.identity);
-            }
-            
+           
             animator.SetTrigger("Die");
             GetComponent<Enemy>().enabled = false;
             GetComponent<CapsuleCollider>().enabled = false;
@@ -93,7 +86,19 @@ public class Enemy : MonoBehaviour
         if(healthBar == null) { return; }
         healthBar.fillAmount = health / maxHealth;
     }
-
+    
+    private void DropRewards()
+    {
+        if (coinPrefab != null && hearthPrefab != null)
+        {
+            Instantiate(coinPrefab, transform.position, Quaternion.identity);
+            float randomNum = Random.Range(0f, 100f);
+            if (randomNum < hearthDropProbability)
+            {
+                Instantiate(hearthPrefab, transform.position + new Vector3(0, 0, 1f), Quaternion.identity);
+            }
+        }
+    }
     private IEnumerator FlashRed()
     {
         for (int i = 0; i < flashCount; i++)

@@ -155,10 +155,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 100
-  damage: 10
+  damage: 40
+  hearthDropProbability: 30
   animator: {fileID: 7411066146745560098}
   healthBar: {fileID: 0}
   bar: {fileID: 0}
+  coinPrefab: {fileID: 5349824357442016036, guid: 5d4504aed686fe14182e4f508e8c2031, type: 3}
+  hearthPrefab: {fileID: 1025817303938188673, guid: bd64499e8ff172c4ea1c00799bf09856, type: 3}
+  roomManager: {fileID: 0}
   enemyRenderers:
   - {fileID: 1612138753002677589}
   flashDuration: 0.08
