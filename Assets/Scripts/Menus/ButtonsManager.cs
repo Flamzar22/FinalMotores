@@ -49,7 +49,6 @@ public class ButtonsManager : MonoBehaviour
     public void OptionsButton()
     {
         optionsMenu.SetActive(true);
-        retryMenu.SetActive(false);
     }
     public void BackButton()
     {

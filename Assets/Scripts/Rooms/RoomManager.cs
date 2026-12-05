@@ -8,6 +8,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private Transform door1;
     [SerializeField] private Transform door2;
     [SerializeField] private TextMeshProUGUI objectiveText;
+    [SerializeField] private string objective;
     private RoomManager roomManager;
     void Start()
     {
@@ -18,7 +19,7 @@ public class RoomManager : MonoBehaviour
         if(enemysLeft <= 0 && roomStarted)
         {
             OpenDoors();
-            UpdateObjective("Go towards next room");
+            UpdateObjective(objective);
             roomManager.enabled = false;
         }
     }

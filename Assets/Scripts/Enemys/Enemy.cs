@@ -75,6 +75,7 @@ public class Enemy : MonoBehaviour
             if (flashCoroutine != null) { StopCoroutine(flashCoroutine); }
             RestoreOriginalColors();
            
+            DropRewards();
             animator.SetTrigger("Die");
             GetComponent<Enemy>().enabled = false;
             GetComponent<CapsuleCollider>().enabled = false;

@@ -32,7 +32,8 @@ namespace StarterAssets
         private CharacterController _controller;
         private StarterAssetsInputs _input;
         private GameObject _mainCamera;
-
+        private AudioSource audioSource;
+        [SerializeField]private AudioClip dashClip;
 
         private void Awake()
         {
@@ -44,6 +45,7 @@ namespace StarterAssets
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
             _playerInput = GetComponent<PlayerInput>();
+            audioSource = GetComponent<AudioSource>();
         }
 
         private void Update()
@@ -80,6 +82,7 @@ namespace StarterAssets
                 if (!isDashing && dashCooldownTimer <= 0f && targetDirection.sqrMagnitude > 0.01f)
                 {
                     isDashing = true;
+                    audioSource.PlayOneShot(dashClip);
 
                     dashTimer = dashDuration;
                     dashCooldownTimer = dashCooldown;
@@ -104,7 +107,7 @@ namespace StarterAssets
                 _controller.Move(targetDirection * (MoveSpeed * Time.deltaTime));
             }
         }
-        private void OnFootstep(AnimationEvent animationEvent)
+        public void OnFootstep(AnimationEvent animationEvent)
         {
             if (animationEvent.animatorClipInfo.weight > 0.5f)
             {

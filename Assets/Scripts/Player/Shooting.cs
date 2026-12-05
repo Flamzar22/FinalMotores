@@ -14,9 +14,12 @@ public class Shooting : MonoBehaviour
     public Transform bulletSpawnpoint;
     private StarterAssetsInputs inputs;
     [SerializeField] private GameObject shootParticle;
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip shootSound;
     void Start()
     {
         inputs = GetComponent<StarterAssetsInputs>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -31,6 +34,8 @@ public class Shooting : MonoBehaviour
                 
                 GameObject newParticle = Instantiate(shootParticle, bulletSpawnpoint.position, Quaternion.identity, bulletSpawnpoint);
                 Destroy(newParticle, 0.2f);
+
+                audioSource.PlayOneShot(shootSound, 0.2f);
 
                 GameObject newBullet = Instantiate(bulletPrefab, bulletSpawnpoint.position, Quaternion.identity);
                 newBullet.GetComponent<Rigidbody>().AddForce(bulletSpawnpoint.forward * shootForce, ForceMode.Impulse);

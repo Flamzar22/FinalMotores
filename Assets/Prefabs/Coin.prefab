@@ -76,6 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96196a88213fee649a74bc38fa85bb1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
+  grabSound: {fileID: 8300000, guid: 40589b6c6c293324bae4b86e33e247d6, type: 3}
 --- !u!1 &6723432001700859438
 GameObject:
   m_ObjectHideFlags: 0

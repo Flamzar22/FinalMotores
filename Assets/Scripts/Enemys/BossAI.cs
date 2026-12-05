@@ -19,6 +19,9 @@ public class BossAI : MonoBehaviour
     [SerializeField] private GameObject attackIndicator1;
     [SerializeField] private GameObject attackIndicator2;
     [SerializeField] private WinCondition winCondition;
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip attack1Clip;
+    [SerializeField] private AudioClip attack2Clip;
 
     [Header("Attack Settings")]
     public float startFightTimer;
@@ -60,6 +63,7 @@ public class BossAI : MonoBehaviour
     {
         enemy = GetComponent<Enemy>();
         player = player = GameObject.FindGameObjectWithTag("Player").transform;
+        audioSource = GetComponent<AudioSource>();
         indicator1Material = indicator1Renderer.material;
         indicator2Material = indicator2Renderer.material;
     }
@@ -194,8 +198,7 @@ public class BossAI : MonoBehaviour
         }
         else if(randomNum == 2)
         {
-            //attackIndicator2.transform.position = attack2Center;
-            attackIndicator2.transform.position = new Vector3(attack2Center.x, 0.02f, attack2Center.z);
+            attackIndicator2.transform.position = attack2Center;
         }
     }
 
@@ -216,6 +219,8 @@ public class BossAI : MonoBehaviour
             Collider[] hits = Physics.OverlapBox(attackCenter, halfExtents, Quaternion.LookRotation(attackDirection), playerLayer);
 
             Vector3 attackStart = transform.position + attackDirection;
+
+            audioSource.PlayOneShot(attack1Clip);
             GameObject newParticle = Instantiate(EarthParticle, new Vector3(attackStart.x, 0.7f, attackStart.z), Quaternion.LookRotation(attackDirection));
             Destroy(newParticle, 1f);
 
@@ -233,6 +238,7 @@ public class BossAI : MonoBehaviour
         {
             Collider[] hits = Physics.OverlapSphere(attack2Center, attackRadius, playerLayer);
 
+            audioSource.PlayOneShot(attack2Clip);
             GameObject newParticle = Instantiate(explosionParticle, new Vector3(attack2Center.x, 0.7f, attack2Center.z), Quaternion.identity);
             Destroy(newParticle, 2f);
 
@@ -256,42 +262,5 @@ public class BossAI : MonoBehaviour
         {
             ChangeState(EnemyState.PreparingAttack);
         }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (randomNum == 1)
-        {
-            Vector3 direction = attackDirection;
-
-            if (direction.sqrMagnitude < 0.001f)
-                direction = transform.forward;
-
-            Vector3 center =
-                transform.position +
-                direction * attackForwardOffset;
-
-            Gizmos.color = Color.red;
-
-            Gizmos.matrix = Matrix4x4.TRS(
-                center,
-                Quaternion.LookRotation(direction),
-                Vector3.one
-            );
-
-            Gizmos.DrawWireCube(
-                Vector3.zero,
-                new Vector3(attackWidth, attackHeight, attackLength)
-            );
-        }
-        else if (randomNum == 2)
-        {
-            Gizmos.matrix = Matrix4x4.identity;
-
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(attack2Center, attackRadius);
-        }
-
-        Gizmos.matrix = Matrix4x4.identity;
     }
 }

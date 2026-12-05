@@ -65,7 +65,35 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
+      events:
+      - time: 0.24561404
+        functionName: Attack
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: 766ad30736bc2914c968ba9d1dc8e274, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.50292397
+        functionName: Attack
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: 766ad30736bc2914c968ba9d1dc8e274, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.76608187
+        functionName: Attack
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: 766ad30736bc2914c968ba9d1dc8e274, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.0058479533
+        functionName: Attack
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: 766ad30736bc2914c968ba9d1dc8e274, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       transformMask: []
       maskType: 3
       maskSource: {instanceID: 0}
