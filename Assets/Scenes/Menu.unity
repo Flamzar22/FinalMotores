@@ -858,7 +858,6 @@ GameObject:
   - component: {fileID: 598167997}
   - component: {fileID: 598167996}
   - component: {fileID: 598167995}
-  - component: {fileID: 598167994}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -887,18 +886,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -77}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &598167994
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 598167992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a19be0a1f6405b4e93720681d04ca16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Button
 --- !u!95 &598167995
 Animator:
   serializedVersion: 7
@@ -1983,7 +1970,6 @@ GameObject:
   - component: {fileID: 1237641053}
   - component: {fileID: 1237641052}
   - component: {fileID: 1237641051}
-  - component: {fileID: 1237641050}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -2012,18 +1998,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -148}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1237641050
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237641048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a19be0a1f6405b4e93720681d04ca16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Button
 --- !u!95 &1237641051
 Animator:
   serializedVersion: 7
@@ -2303,7 +2277,6 @@ GameObject:
   - component: {fileID: 1310808123}
   - component: {fileID: 1310808122}
   - component: {fileID: 1310808121}
-  - component: {fileID: 1310808120}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -2332,18 +2305,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -6}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1310808120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1310808118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a19be0a1f6405b4e93720681d04ca16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Button
 --- !u!95 &1310808121
 Animator:
   serializedVersion: 7
@@ -3324,7 +3285,6 @@ GameObject:
   - component: {fileID: 2032468113}
   - component: {fileID: 2032468112}
   - component: {fileID: 2032468111}
-  - component: {fileID: 2032468110}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -3353,18 +3313,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -122}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2032468110
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2032468108}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a19be0a1f6405b4e93720681d04ca16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Button
 --- !u!95 &2032468111
 Animator:
   serializedVersion: 7
