@@ -184,32 +184,5 @@ public class EnemyAI : MonoBehaviour
             ChangeState(EnemyState.Chasing);
         }
     }
-
-    private void OnDrawGizmosSelected()
-    {
-        Vector3 direction = attackDirection;
-
-        if (direction.sqrMagnitude < 0.001f)
-            direction = transform.forward;
-
-        Vector3 center =
-            transform.position +
-            direction * attackForwardOffset;
-
-        Gizmos.color = Color.red;
-
-        Matrix4x4 rotationMatrix = Matrix4x4.TRS(
-            center,
-            Quaternion.LookRotation(direction),
-            Vector3.one
-        );
-
-        Gizmos.matrix = rotationMatrix;
-
-        Gizmos.DrawWireCube(
-            Vector3.zero,
-            new Vector3(attackWidth, attackHeight, attackLength)
-        );
-    }
 }
 
