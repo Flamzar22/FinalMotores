@@ -32,6 +32,7 @@ namespace StarterAssets
         private CharacterController _controller;
         private StarterAssetsInputs _input;
         private GameObject _mainCamera;
+        private Animator animator;
         private AudioSource audioSource;
         [SerializeField]private AudioClip dashClip;
 
@@ -46,11 +47,21 @@ namespace StarterAssets
             _input = GetComponent<StarterAssetsInputs>();
             _playerInput = GetComponent<PlayerInput>();
             audioSource = GetComponent<AudioSource>();
+            animator = GetComponentInChildren<Animator>();
         }
 
         private void Update()
         {
             Move();
+
+            if(_controller.velocity.sqrMagnitude > 0)
+            {
+                animator.SetBool("Running", true);
+            }
+            else
+            {
+                animator.SetBool("Running", false);
+            }
         }
 
         private void Move()
